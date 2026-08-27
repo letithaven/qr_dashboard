@@ -64,18 +64,12 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
 // ---------------------------------------------------------------------------
 const COOLDOWN_KEY = 'qr_firestore_cooldown_until';
 
-let globalCooldownUntil: number = (() => {
-  try {
-    const saved = localStorage.getItem(COOLDOWN_KEY);
-    if (saved) {
-      const val = parseInt(saved, 10);
-      if (!isNaN(val) && val > Date.now()) {
-        return val;
-      }
-    }
-  } catch (e) {}
-  return 0;
-})();
+// Clear any stale cooldown key from previous project / error session
+try {
+  localStorage.removeItem(COOLDOWN_KEY);
+} catch (e) {}
+
+let globalCooldownUntil = 0;
 
 let pendingWriteCount = 0;
 const MAX_CONCURRENT_PENDING = 3;

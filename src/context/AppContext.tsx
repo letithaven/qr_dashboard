@@ -94,6 +94,7 @@ interface AppContextType {
   resetAttendanceByNisnAndDate: (nisn: string, customDate?: string) => { success: boolean; message: string };
   addStudent: (newStudent: Omit<Student, 'id'>) => Student;
   addStudentsBulk: (newStudents: Omit<Student, 'id'>[]) => number;
+  syncAllStudentsToFirestore: () => Promise<number>;
   updateStudent: (id: string, updated: Partial<Student>) => void;
   deleteStudent: (id: string) => void;
   deleteAttendance: (id: string) => void;
@@ -1387,6 +1388,20 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     return prepared.length;
   }, [students, showToast, syncStudentsToSheets]);
 
+  const syncAllStudentsToFirestore = useCallback(async (): Promise<number> => {
+    if (!students || students.length === 0) return 0;
+    executeChunkedBatch<Student>(
+      students,
+      (batch, st) => {
+        batch.set(doc(db, 'students', st.id), sanitizeForFirestore(st));
+      },
+      30,
+      'students'
+    );
+    showToast(`Berhasil menyinkronkan ${students.length} data siswa ke Cloud Firestore.`, 'success');
+    return students.length;
+  }, [students, showToast]);
+
   const updateStudent = useCallback((id: string, updatedFields: Partial<Student>) => {
     const existingStudent = students.find(s => s.id === id);
     const newStudents = students.map(s => s.id === id ? { ...s, ...updatedFields } : s);
@@ -2166,6 +2181,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       resetAttendanceByNisnAndDate,
       addStudent,
       addStudentsBulk,
+      syncAllStudentsToFirestore,
       updateStudent,
       deleteStudent,
       deleteAttendance,

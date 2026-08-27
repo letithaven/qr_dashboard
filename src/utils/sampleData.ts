@@ -1,0 +1,357 @@
+import { Student, AttendanceRecord, AcademicYear, TeachingScheduleItem, StudentHolisticRecord } from '../types';
+
+export const INITIAL_STUDENTS: Student[] = [
+  { id: 'std-003', name: 'Bagas Setyo Nugroho', nisn: '0051234003', class: 'X IPA 2', gender: 'L', phone: '081234567803' },
+  { id: 'std-004', name: 'Dian Permata Sari', nisn: '0051234004', class: 'X IPA 2', gender: 'P', phone: '081234567804' },
+  { id: 'std-005', name: 'Fajar Hidayatullah', nisn: '0051234005', class: 'XI IPS 1', gender: 'L', phone: '081234567805' },
+  { id: 'std-006', name: 'Gita Gutawa Putri', nisn: '0051234006', class: 'XI IPS 1', gender: 'P', phone: '081234567806' },
+  { id: 'std-007', name: 'Hendrik Wijaya', nisn: '0051234007', class: 'XI IPS 2', gender: 'L', phone: '081234567807' },
+  { id: 'std-008', name: 'Indah Kusuma Wardani', nisn: '0051234008', class: 'XI IPS 2', gender: 'P', phone: '081234567808' },
+];
+
+export function generateSampleHolisticRecords(students: Student[], dateStr: string): StudentHolisticRecord[] {
+  const findStd = (nisn: string, defaultName: string, defaultClass: string, defaultId: string) => {
+    const found = students.find(s => s.nisn === nisn || s.id === defaultId);
+    return {
+      id: found?.id || defaultId,
+      name: found?.name || defaultName,
+      nisn: found?.nisn || nisn,
+      class: found?.class || defaultClass
+    };
+  };
+
+  const stdDian = findStd('0051234004', 'Dian Permata Sari', 'X IPA 2', 'std-004');
+  const stdGita = findStd('0051234006', 'Gita Gutawa Putri', 'XI IPS 1', 'std-006');
+  const stdHendrik = findStd('0051234007', 'Hendrik Wijaya', 'XI IPS 2', 'std-007');
+
+  return [
+    {
+      id: `holistic-${stdDian.nisn}-${dateStr}`,
+      studentId: stdDian.id,
+      studentName: stdDian.name,
+      nisn: stdDian.nisn,
+      class: stdDian.class,
+      date: dateStr,
+      attendanceStatus: 'Hadir',
+      checkInTime: '07:02:15',
+      activity: {
+        steps: 8420,
+        distanceKm: 5.6,
+        caloriesBurned: 380,
+        paceMinPerKm: 6.2,
+        durationMinutes: 45,
+        heartRateBpm: 76,
+        waterIntakeMl: 2100,
+        fatigueLevel: 'Segar',
+        activityType: 'Jalan Kaki Pagi & Olahraga Pramuka',
+        recommendationNotes: 'Kondisi fisik optimal. Tingkatkan asupan elektrolit dan pertahankan ritme jalan pagi.'
+      },
+      nutrition: {
+        breakfast: 'Nasi goreng beras merah, telur mata sapi, jus apel segar',
+        lunch: 'Nasi putih, dada ayam panggang, tumis buncis, tempeh goreng',
+        snacksAndDrinks: 'Pisang raja, buah potong melon, air putih 2L',
+        caloriesIntake: 1850,
+        balancedNutritionScore: 92,
+        evaluationNotes: 'Asupan kalori seimbang dengan pengeluaran energi. Protein dan serat mencukupi.'
+      },
+      habits: {
+        bangunPagi: true,
+        beribadah: true,
+        berolahraga: true,
+        makanSehat: true,
+        gemarMembaca: true,
+        bermasyarakat: true,
+        istirahatTepatWaktu: true,
+        catatanKebaikan: 'Membantu merapikan bangku kelas dan memandu teman belajar Matematika.'
+      },
+      characterScore: 98,
+      characterCategory: 'Unggul / Sangat Baik',
+      teacherNotes: 'Siswa menunjukkan kedisiplinan dan kepedulian sosial yang sangat luar biasa hari ini.',
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: `holistic-${stdGita.nisn}-${dateStr}`,
+      studentId: stdGita.id,
+      studentName: stdGita.name,
+      nisn: stdGita.nisn,
+      class: stdGita.class,
+      date: dateStr,
+      attendanceStatus: 'Hadir',
+      checkInTime: '06:51:20',
+      activity: {
+        steps: 10250,
+        distanceKm: 7.1,
+        caloriesBurned: 460,
+        paceMinPerKm: 5.8,
+        durationMinutes: 50,
+        heartRateBpm: 82,
+        waterIntakeMl: 2400,
+        fatigueLevel: 'Sangat Segar',
+        activityType: 'Jogging Pagi & Senam Sekolah',
+        recommendationNotes: 'Aktivitas fisik sangat tinggi. Pemulihan cairan dan istirahat malam yang cukup disarankan.'
+      },
+      nutrition: {
+        breakfast: 'Oatmeal buah berry, susu rendah lemak, rebusan telur',
+        lunch: 'Nasi, ikan kembung bakar, sayur bening bayam, tahu',
+        snacksAndDrinks: 'Almond panggang, air mineral 2.4L',
+        caloriesIntake: 1980,
+        balancedNutritionScore: 95,
+        evaluationNotes: 'Nutrisi mikro dan makro terpenuhi dengan sangat baik.'
+      },
+      habits: {
+        bangunPagi: true,
+        beribadah: true,
+        berolahraga: true,
+        makanSehat: true,
+        gemarMembaca: true,
+        bermasyarakat: true,
+        istirahatTepatWaktu: true,
+        catatanKebaikan: 'Menyapu lorong musholla dan memimpin doa kelas.'
+      },
+      characterScore: 100,
+      characterCategory: 'Unggul / Sangat Baik',
+      teacherNotes: 'Teladan Anak Indonesia Hebat. Konsisten dalam 7 kebiasaan positif.',
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: `holistic-${stdHendrik.nisn}-${dateStr}`,
+      studentId: stdHendrik.id,
+      studentName: stdHendrik.name,
+      nisn: stdHendrik.nisn,
+      class: stdHendrik.class,
+      date: dateStr,
+      attendanceStatus: 'Hadir',
+      checkInTime: '06:58:30',
+      activity: {
+        steps: 6200,
+        distanceKm: 4.1,
+        caloriesBurned: 270,
+        paceMinPerKm: 7.5,
+        durationMinutes: 35,
+        heartRateBpm: 72,
+        waterIntakeMl: 1600,
+        fatigueLevel: 'Sedang',
+        activityType: 'Jalan Santai Ke Sekolah',
+        recommendationNotes: 'Disarankan menambah hidrasi air putih minimal 500ml lagi sebelum sore hari.'
+      },
+      nutrition: {
+        breakfast: 'Roti tawar isi selai kacang & teh hangat',
+        lunch: 'Nasi, soto ayam, kerupuk, jeruk',
+        snacksAndDrinks: 'Biskuat, air putih 1.6L',
+        caloriesIntake: 1720,
+        balancedNutritionScore: 82,
+        evaluationNotes: 'Makan tepat waktu, perbanyak porsi sayur segar.'
+      },
+      habits: {
+        bangunPagi: true,
+        beribadah: true,
+        berolahraga: true,
+        makanSehat: true,
+        gemarMembaca: false,
+        bermasyarakat: true,
+        istirahatTepatWaktu: true,
+        catatanKebaikan: 'Membantu piket kebersihan perpustakaan.'
+      },
+      characterScore: 86,
+      characterCategory: 'Unggul / Sangat Baik',
+      teacherNotes: 'Siswa aktif membantu sesama. Tingkatkan alokasi waktu membaca mandiri.',
+      updatedAt: new Date().toISOString()
+    }
+  ];
+}
+
+export function generateSampleAttendance(students: Student[], dateStr: string): AttendanceRecord[] {
+  const findStd = (nisn: string, defaultName: string, defaultClass: string, defaultId: string) => {
+    const found = students.find(s => s.nisn === nisn || s.id === defaultId);
+    return {
+      id: found?.id || defaultId,
+      name: found?.name || defaultName,
+      nisn: found?.nisn || nisn,
+      class: found?.class || defaultClass
+    };
+  };
+
+  const stdBagas = findStd('0051234003', 'Bagas Setyo Nugroho', 'X IPA 2', 'std-003');
+  const stdDian = findStd('0051234004', 'Dian Permata Sari', 'X IPA 2', 'std-004');
+  const stdFajar = findStd('0051234005', 'Fajar Hidayatullah', 'XI IPS 1', 'std-005');
+  const stdGita = findStd('0051234006', 'Gita Gutawa Putri', 'XI IPS 1', 'std-006');
+  const stdHendrik = findStd('0051234007', 'Hendrik Wijaya', 'XI IPS 2', 'std-007');
+
+  const records: AttendanceRecord[] = [
+    {
+      id: `${stdBagas.nisn}-${dateStr}`,
+      studentId: stdBagas.id,
+      studentName: stdBagas.name,
+      nisn: stdBagas.nisn,
+      class: stdBagas.class,
+      date: dateStr,
+      time: '07:18:40',
+      status: 'Terlambat',
+      method: 'QR Code',
+      note: 'Ban sepeda bocor'
+    },
+    {
+      id: `${stdDian.nisn}-${dateStr}`,
+      studentId: stdDian.id,
+      studentName: stdDian.name,
+      nisn: stdDian.nisn,
+      class: stdDian.class,
+      date: dateStr,
+      time: '07:02:15',
+      status: 'Hadir',
+      method: 'QR Code'
+    },
+    {
+      id: `${stdFajar.nisn}-${dateStr}`,
+      studentId: stdFajar.id,
+      studentName: stdFajar.name,
+      nisn: stdFajar.nisn,
+      class: stdFajar.class,
+      date: dateStr,
+      time: '08:00:00',
+      status: 'Izin',
+      method: 'Manual',
+      note: 'Lomba Matematika Kabupaten'
+    },
+    {
+      id: `${stdGita.nisn}-${dateStr}`,
+      studentId: stdGita.id,
+      studentName: stdGita.name,
+      nisn: stdGita.nisn,
+      class: stdGita.class,
+      date: dateStr,
+      time: '06:51:20',
+      status: 'Hadir',
+      method: 'QR Code'
+    },
+    {
+      id: `${stdHendrik.nisn}-${dateStr}`,
+      studentId: stdHendrik.id,
+      studentName: stdHendrik.name,
+      nisn: stdHendrik.nisn,
+      class: stdHendrik.class,
+      date: dateStr,
+      time: '06:58:30',
+      status: 'Hadir',
+      method: 'QR Code'
+    }
+  ];
+  return records;
+}
+
+export const INITIAL_ACADEMIC_YEARS: AcademicYear[] = [
+  {
+    id: 'ay-2024-2025',
+    name: '2024/2025',
+    semester: '2 (Genap)',
+    isCurrent: false,
+    isArchived: true,
+    startDate: '2025-01-06',
+    endDate: '2025-06-20',
+    notes: 'Tahun Ajaran lampau (Arsip semester genap)',
+    createdAt: '2024-07-01T00:00:00.000Z'
+  },
+  {
+    id: 'ay-2025-2026',
+    name: '2025/2026',
+    semester: '1 (Ganjil)',
+    isCurrent: true,
+    isArchived: false,
+    startDate: '2025-07-14',
+    endDate: '2025-12-19',
+    notes: 'Tahun Ajaran Berjalan / Aktif Saat Ini',
+    createdAt: '2025-07-01T00:00:00.000Z'
+  },
+  {
+    id: 'ay-2026-2027',
+    name: '2026/2027',
+    semester: '1 (Ganjil)',
+    isCurrent: false,
+    isArchived: false,
+    startDate: '2026-07-13',
+    endDate: '2026-12-18',
+    notes: 'Tahun Ajaran Baru (Draf/Persiapan)',
+    createdAt: '2026-01-01T00:00:00.000Z'
+  }
+];
+
+export const INITIAL_TEACHING_SCHEDULES: TeachingScheduleItem[] = [
+  {
+    id: 'sch-1',
+    day: 'Senin',
+    dayIndex: 1,
+    jamKe: '1 - 2',
+    startTime: '07:15',
+    endTime: '08:35',
+    kelas: 'X IPA 2',
+    mapel: 'Informatika',
+    ruang: 'Lab Komputer 1',
+    jtm: 2,
+    notes: 'Dasar Berpikir Komputasional & Logika'
+  },
+  {
+    id: 'sch-2',
+    day: 'Senin',
+    dayIndex: 1,
+    jamKe: '3 - 4',
+    startTime: '08:35',
+    endTime: '09:55',
+    kelas: 'XI IPS 1',
+    mapel: 'Informatika',
+    ruang: 'Lab Komputer 1',
+    jtm: 2,
+    notes: 'Pengolahan Data Spreadsheet Lanjutan'
+  },
+  {
+    id: 'sch-3',
+    day: 'Selasa',
+    dayIndex: 2,
+    jamKe: '1 - 2',
+    startTime: '07:15',
+    endTime: '08:35',
+    kelas: 'XI IPS 2',
+    mapel: 'Informatika',
+    ruang: 'Lab Komputer 2',
+    jtm: 2,
+    notes: 'Jaringan Komputer & Topologi LAN'
+  },
+  {
+    id: 'sch-4',
+    day: 'Rabu',
+    dayIndex: 3,
+    jamKe: '2 - 3',
+    startTime: '07:55',
+    endTime: '09:15',
+    kelas: 'X IPA 2',
+    mapel: 'Informatika',
+    ruang: 'Lab Komputer 1',
+    jtm: 2,
+    notes: 'Praktikum Algoritma & Flowchart'
+  },
+  {
+    id: 'sch-5',
+    day: 'Kamis',
+    dayIndex: 4,
+    jamKe: '1 - 2',
+    startTime: '07:15',
+    endTime: '08:35',
+    kelas: 'XI IPS 1',
+    mapel: 'Informatika',
+    ruang: 'R. Kelas XI IPS 1',
+    jtm: 2,
+    notes: 'Dampak Sosial Informatika & Hak Cipta Digital'
+  },
+  {
+    id: 'sch-6',
+    day: 'Jumat',
+    dayIndex: 5,
+    jamKe: '1 - 2',
+    startTime: '07:15',
+    endTime: '08:25',
+    kelas: 'XI IPS 2',
+    mapel: 'Informatika',
+    ruang: 'Lab Komputer 1',
+    jtm: 2,
+    notes: 'Praktikum Kolaborasi Dokumen & Cloud'
+  }
+];

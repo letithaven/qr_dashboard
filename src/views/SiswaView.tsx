@@ -19,7 +19,7 @@ import { SiswaImporEkspor } from './siswa/components/SiswaImporEkspor';
 
 export const SiswaView: React.FC = () => {
   const { 
-    students, settings, addStudent, addStudentsBulk, updateStudent, 
+    students, settings, addStudent, addStudentsBulk, syncAllStudentsToFirestore, updateStudent, 
     deleteStudent, resetToSampleData, showToast,
     getActiveSubTab, setActiveSubTab, navigateToSubTab 
   } = useApp();
@@ -712,6 +712,7 @@ export const SiswaView: React.FC = () => {
           onDownloadTemplateCSV={downloadTemplateCSV}
           onConfirmImport={handleConfirmImport}
           onExportCSV={exportStudentsCSV}
+          onSyncFirestore={syncAllStudentsToFirestore}
           onResetToSampleData={() => {
             if (window.confirm('Reset data siswa ke sampel awal? Data yang belum dicadangkan akan ditimpa.')) {
               resetToSampleData();

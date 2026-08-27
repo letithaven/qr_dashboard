@@ -12,6 +12,7 @@ interface SiswaImporEksporProps {
   onConfirmImport: () => void;
   onExportCSV: () => void;
   onResetToSampleData: () => void;
+  onSyncFirestore?: () => void;
 }
 
 export const SiswaImporEkspor: React.FC<SiswaImporEksporProps> = ({
@@ -23,7 +24,8 @@ export const SiswaImporEkspor: React.FC<SiswaImporEksporProps> = ({
   onDownloadTemplateCSV,
   onConfirmImport,
   onExportCSV,
-  onResetToSampleData
+  onResetToSampleData,
+  onSyncFirestore
 }) => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-in fade-in duration-150">
@@ -132,6 +134,26 @@ export const SiswaImporEkspor: React.FC<SiswaImporEksporProps> = ({
           </div>
 
           <div className="space-y-3">
+            {onSyncFirestore && (
+              <div className="bg-slate-950 p-4 rounded-2xl border border-teal-500/30 space-y-2">
+                <p className="text-xs font-bold text-white flex items-center gap-2">
+                  <Upload className="w-4 h-4 text-teal-400" />
+                  <span>Upload & Sinkronkan ke Cloud Firestore:</span>
+                </p>
+                <p className="text-[11px] text-slate-400">
+                  Kirim seluruh data siswa ({studentsCount} siswa) dari Dashboard Web ini langsung ke database Firestore <span className="text-teal-400 font-mono font-bold">riset-test</span> di Firebase Console Anda.
+                </p>
+                <button
+                  type="button"
+                  onClick={onSyncFirestore}
+                  className="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 mt-2 shadow-lg shadow-teal-500/20"
+                >
+                  <Upload className="w-4 h-4" />
+                  <span>Upload {studentsCount} Siswa ke Cloud Firestore</span>
+                </button>
+              </div>
+            )}
+
             <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
               <p className="text-xs font-bold text-white flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-emerald-400" />

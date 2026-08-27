@@ -12,6 +12,11 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
+    // Holistic Records (Siswa Mobile Journal)
+    match /holistic_records/{recordId} {
+      allow read, write: if true;
+    }
+
     // Teaching Journals
     match /journals/{journalId} {
       allow read, write: if true;
@@ -37,9 +42,10 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
-    // Default deny for unknown collections
+    // Allow read write for all during dev/test mode
     match /{document=**} {
-      allow read, write: if false;
+      allow read, write: if true;
     }
   }
 }
+

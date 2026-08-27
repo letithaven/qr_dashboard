@@ -1,12 +1,12 @@
 {
-  "projectId": "riset-b37eb",
-  "appId": "1:478924693132:web:b132425c1a578b9dce25a9",
-  "apiKey": "AIzaSyDMnlzFH4yNLI5_WGBKO1NbLnzglypmASk",
-  "authDomain": "riset-b37eb.firebaseapp.com",
+  "projectId": "riset-test",
+  "appId": "1:323695816377:web:627a8e34fefab18e00f568",
+  "apiKey": "AIzaSyAJzf4xYMXR1UwM71KGEfUjyI4t4Li2G_8",
+  "authDomain": "riset-test.firebaseapp.com",
   "firestoreDatabaseId": "(default)",
-  "storageBucket": "riset-b37eb.firebasestorage.app",
-  "messagingSenderId": "478924693132",
-  "measurementId": "",
+  "storageBucket": "riset-test.firebasestorage.app",
+  "messagingSenderId": "323695816377",
+  "measurementId": "G-P78RQKXQ23",
   "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
